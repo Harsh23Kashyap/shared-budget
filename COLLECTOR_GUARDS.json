@@ -1,0 +1,6 @@
+{
+  "authored_guard_failed_as_expected": true,
+  "no_update_after_failure": true,
+  "refuses_output_overwrite": true,
+  "learning_started": false
+}

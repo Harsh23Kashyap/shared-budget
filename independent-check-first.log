@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "learning_runs": 1280,
+  "saved_successful_updates_checked": 14080,
+  "actual_first_rollouts_replayed": 1792,
+  "max_absolute_arithmetic_difference": 3.979039320256561e-13,
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 1e-11,
+  "scope": "All recorded checkpoint updates/budgets/receipt hashes, first actual noisy rollouts and direction-consensus arithmetic. Intermediate unrecorded rollouts and all training randomness were not independently regenerated. No endpoint efficacy comparison in this checker."
+}

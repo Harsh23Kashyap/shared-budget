@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "cases": 1280,
+  "all_recorded_vector_transitions_checked": 768000,
+  "max_absolute_transition_difference": 7.105427357601002e-15,
+  "source_and_noise_hashes_checked": true,
+  "original_scientific_seals_unchanged": 1303,
+  "scope": "Separate scalar-neighbor arithmetic and control reconstruction for every saved demonstration transition; no field data or efficacy-metric change."
+}

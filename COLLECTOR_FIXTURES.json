@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "authored_updates": 10,
+  "max_absolute_difference": 1.9184653865522705e-13,
+  "tolerance_absolute": 1e-09,
+  "tolerance_relative": 1e-12,
+  "scientific_collection_started": false,
+  "scope": "Separate NumPy matrix/power simulation and one-update arithmetic versus C++ on supplied authored noise/direction fixtures; not learned-run validation."
+}

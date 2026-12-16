@@ -1,0 +1,6 @@
+{
+  "terminal": true,
+  "traces": 1280,
+  "shared_noise_inputs": 64,
+  "training_rerun": false
+}

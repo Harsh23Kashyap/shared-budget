@@ -1,0 +1,7 @@
+# Fixed application-evaluation implementation
+
+Freeze before generating the protocol's600-transition demonstration traces. This implements the already registered evaluation, not another training run or primary-metric change. All1280finalpolicies are included. Initialtemperature30°C, same four-zone plant and no actuator clipping. Each trainingseed uses independent demonstration noise from NumPy default_rng(900000+seed), PCG64,600x4standardGaussians, shared across all methods and horizons for that seed. Record the NumPy version and each noise/policy/raw-result hash. Training uses separate C++ streams; no demonstration noise enters training or controller selection.
+
+Save the initial state and600following states/controls, unless the existing nonfinite/absolute1e6guard terminates the demonstration; retain only the actual prefix and termination metadata. No extrapolated tails. These are simulated traces, not observations from a building or an estimate that replaces exact stationary-cost assessment. Any later application metrics use the saved arrays and clearly identify finite demonstration periods.
+
+Independently reconstruct every saved transition using a scalar neighbor-sum update, separately from the matrix-based demonstration generator, and verify the controls, noise sharing, source hashes and expected coverage. Preserve first outputs. Do not retrain, choose cases by result or alter the1303scientificseals.

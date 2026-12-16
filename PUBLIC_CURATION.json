@@ -1,0 +1,13 @@
+{
+  "source_scientific_inventory_sha256": "c8059dec2ec5563df0eea4539d9d5ccc201f83e1e6b4b7f398912e14a153f143",
+  "source_application_inventory_sha256": "53eb0df0267792f3021a8ee6b7833f971c14497e8ac46ee99df773eaa132ec97",
+  "omitted": {
+    "SOURCE_RECEIPTS.json": "Private faculty/profile contact-policy receipt; paper SHA retained in COHORT.json.",
+    "UI_SPEC.md": "Private interface-authoring brief; no scientific outputs omitted."
+  },
+  "included_scientific_files": 1302,
+  "included_application_evidence_files": 1351,
+  "private_git_history_included": false,
+  "source_pdf_included": false,
+  "outreach_included": false
+}

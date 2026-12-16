@@ -1,0 +1,10 @@
+{
+  "implementation_commit": "57fe85e892b97b5e2a96f0dc3c0c739c858d88cd",
+  "protocol_commit": "56c2400",
+  "binary_sha256": "2bb5ea852fbb7a0740136dc0b891af63f134eef3b74ceff0c13b2959aad41d89",
+  "source_sha256": "e450bec5793573b4df350bb1b67fbdd1232f187720188d6815f458e41f01b9eb",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+  "cpu_workers": 4,
+  "outcomes_inspected": false,
+  "started_unix": 1797455419.417131
+}

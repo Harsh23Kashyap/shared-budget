@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "runs": 1280,
+  "checkpoint_costs_checked": 15360,
+  "max_cost_difference": 1.4210854715202004e-13,
+  "all_cell_medians_and_means_checked": true,
+  "all16paired_comparisons_and_bootstraps_checked": true,
+  "actual_plant_transitions": 192000000,
+  "scope": "Raw saved policies and separate Kronecker covariance/expanded-moment cost calculation; all aggregates/paired statistics. Not a field test, theorem proof or independent retraining."
+}
