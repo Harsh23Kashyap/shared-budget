@@ -1,5 +1,7 @@
 # Shared Budget
 
+[Study website](https://harsh23kashyap.github.io/shared-budget/)
+
 A four-room simulation study and controller-review application inspired by ZODPO. It asks what standard gradient-estimation alternatives buy when every plant transition counts.
 
 The first frozen collection contains 1,280 runs: 64 seeds, four rollout horizons and five methods, each allowed 150,000 simulated plant transitions. At the registered 100-step horizon, two-point estimation with common noises improves the paired-cost statistic by about 2.48% over a previous-cost one-point baseline. The independent-noise two-point control is slightly better, so shared noise is not the improvement. Read [FINDINGS.md](FINDINGS.md) for the exact statistic, interval, all controls and limits.
