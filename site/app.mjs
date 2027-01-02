@@ -162,14 +162,33 @@ const explanations = [
   'A perturbation requires scalar consensus on its squared norm. Each update accounts for eight directed neighbor messages per consensus step.',
   'Each policy query also runs cost consensus along its trajectory. A two-point update pays for both trajectories, but samples one direction. The centralized-cost reference has additional aggregation overhead outside this count.'
 ];
+const compactNetwork = matchMedia('(max-width: 600px)');
+const networkLabels = ['Local policy', 'Direction norm', 'Local cost signal'];
+
 function network() {
-  let svg = '<svg viewBox="0 0 720 220" role="img" aria-label="Four neighboring agents illustrate perturbation and cost consensus"><title>Scalar communication accounting, not measured network traffic</title>';
-  const p = [[100, 55], [420, 55], [100, 165], [420, 165]];
-  for (const [a, b] of [[0, 1], [0, 2], [1, 3], [2, 3]]) svg += `<path d="M${p[a]}L${p[b]}" stroke="${networkStage ? 'var(--peer)' : 'var(--rule)'}" stroke-width="${networkStage ? 3 : 1}" ${networkStage === 2 ? 'stroke-dasharray="8 6"' : ''}/>`;
-  p.forEach(([x, y], i) => { svg += `<rect x="${x - 45}" y="${y - 25}" width="90" height="50" fill="var(--paper)" stroke="var(--ink)"/><text x="${x}" y="${y + 4}" text-anchor="middle">Agent ${i + 1}</text>`; });
-  svg += `<text x="510" y="85">${networkStage === 0 ? 'Local policy' : networkStage === 1 ? 'Direction norm' : 'Local cost signal'}</text><text x="510" y="115">Step ${networkStage + 1} / 3</text></svg>`;
-  $('network').innerHTML = svg; $('network-copy').textContent = explanations[networkStage];
+  const compact = compactNetwork.matches;
+  const width = compact ? 320 : 520;
+  const left = compact ? 72 : 100;
+  const right = compact ? 248 : 420;
+  const positions = [[left, 55], [right, 55], [left, 165], [right, 165]];
+  const label = networkLabels[networkStage];
+  const stroke = networkStage ? 'var(--peer)' : 'var(--rule)';
+  const pattern = networkStage === 2 ? 'stroke-dasharray="8 6"' : '';
+  let svg = `<svg viewBox="0 0 ${width} 220" role="img" aria-label="Four neighboring agents: ${label}">
+    <title>Scalar communication accounting, not measured network traffic</title>`;
+  for (const [a, b] of [[0, 1], [0, 2], [1, 3], [2, 3]]) {
+    svg += `<path d="M${positions[a]}L${positions[b]}" stroke="${stroke}" stroke-width="${networkStage ? 3 : 1}" ${pattern}/>`;
+  }
+  positions.forEach(([x, y], i) => {
+    svg += `<rect x="${x - 50}" y="${y - 25}" width="100" height="50" fill="var(--paper)" stroke="var(--ink)"/>
+      <text x="${x}" y="${y + 5}" text-anchor="middle">Agent ${i + 1}</text>`;
+  });
+  $('network').innerHTML = `<p class="explain-phase"><strong>${label}</strong><span>Step ${networkStage + 1} / ${networkLabels.length}</span></p>${svg}</svg>`;
+  $('network-copy').textContent = explanations[networkStage];
 }
+
+compactNetwork.addEventListener('change', network);
+
 function setup() {
   bindings?.abort(); bindings = new AbortController(); observer?.disconnect();
   for (const id of ['seed', 'horizon', 'method', 'compare']) on(id, 'change', loadPair);
